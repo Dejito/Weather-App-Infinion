@@ -11,7 +11,8 @@ import SwiftUI
 struct Weather_App_InfinionApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            SplashView()
+
         }
     }
 }
