@@ -24,7 +24,7 @@ final class WeatherViewModel: ObservableObject {
     private let network: NetworkService
     private let apiKey = "3b787c08a237c42ecde69cc62be6fbf2"
     
-    init(network: NetworkService = NetworkService(baseURL: "https://api.openweathermap.org/data/2.5")) {
+    init(network: NetworkService = NetworkService()) {
         self.network = network
     }
     
@@ -50,7 +50,8 @@ final class WeatherViewModel: ObservableObject {
         } catch {
             isLoading = false
             presentWeatherInfoView = false
-            errorMessage = (error as? NetworkError)?.localizedDescription ?? error.localizedDescription
+            errorMessage = error.localizedDescription
+            showAlert = true
         }
     }
 }

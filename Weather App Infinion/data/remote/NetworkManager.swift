@@ -14,26 +14,39 @@ enum HTTPMethod: String {
     case delete = "DELETE"
 }
 
-enum NetworkError: Error {
+enum NetworkError: LocalizedError {
     case invalidURL
     case invalidResponse
     case decodingError
     case serverError(Int)
+    case apiMessage(String)
     case unknown(Error)
+    
+    var errorDescription: String? {
+        switch self {
+        case .invalidURL:
+            return "Invalid request URL."
+        case .invalidResponse:
+            return "No valid response from server."
+        case .decodingError:
+            return "Failed to parse server data."
+        case .serverError(let code):
+            return "Server returned an error: \(code)."
+        case .apiMessage(let message):
+            return message.capitalized
+        case .unknown(let error):
+            return error.localizedDescription
+        }
+    }
 }
 
 
 final class NetworkService {
     
-    private let baseURL: String
-    private let session: URLSession
-    private let enableLogging: Bool
+    private let baseURL: String = "https://api.openweathermap.org/data/2.5"
+    private let session: URLSession = .shared
+    private let enableLogging: Bool = true
     
-    init(baseURL: String, session: URLSession = .shared, enableLogging: Bool = true) {
-        self.baseURL = baseURL
-        self.session = session
-        self.enableLogging = enableLogging
-    }
     
     func request<T: Decodable>(
         endpoint: String,
@@ -86,6 +99,9 @@ final class NetworkService {
         }
         
         guard 200..<300 ~= httpResponse.statusCode else {
+            if let apiError = try? JSONDecoder().decode(APIErrorResponse.self, from: data) {
+                throw NetworkError.apiMessage(apiError.message)
+            }
             throw NetworkError.serverError(httpResponse.statusCode)
         }
         
@@ -126,4 +142,9 @@ final class NetworkService {
         guard let data = data else { return "Empty" }
         return String(data: data, encoding: .utf8) ?? "Invalid JSON"
     }
+}
+
+private struct APIErrorResponse: Decodable {
+    let cod: String
+    let message: String
 }
