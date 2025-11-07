@@ -11,6 +11,7 @@ import SwiftUI
 struct HomeView: View {
     
     @StateObject private var viewModel = WeatherViewModel()
+    
     @State private var city: String = UserDefaults.standard.string(forKey: "favoriteCity") ?? ""
     
     var body: some View {

@@ -10,18 +10,16 @@ import SwiftUI
 
 struct WeatherInfoView: View {
     
+    @Environment(\.presentationMode) var presentationMode
+
     let weather: WeatherResponse?
     
     var body: some View {
         VStack(spacing: 20) {
-//            Text( ?? "")
-//                .font(.title)
-//                .fontWeight(.bold)
+ 
             
-            
-            Text("Current condition is \(weather?.weather.first?.description.capitalized ?? "")" ?? "N/A")
+            Text("Current condition is \(weather?.weather.first?.description.capitalized ?? "")")
                 .font(.headline)
-//                .foregroundColor(.gray)
             
             VStack(spacing: 10) {
                 Text("Temperature: \(Int(weather?.main.temp ?? 0))°C")
@@ -37,9 +35,9 @@ struct WeatherInfoView: View {
             Spacer()
             
             Button("Back to Home") {
-                // Pop to HomeView
+                
+                self.presentationMode.wrappedValue.dismiss()
             }
-//            .buttonStyle(.borderedProminent)
             .padding(.bottom, 30)
             .frame(maxWidth: .infinity)
         }

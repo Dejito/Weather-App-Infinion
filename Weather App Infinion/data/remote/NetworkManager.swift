@@ -115,7 +115,7 @@ final class NetworkService {
     private func logResponse(_ response: HTTPURLResponse, data: Data, duration: TimeInterval) {
         let responseBody = String(data: data, encoding: .utf8) ?? "N/A"
         print("""
-        📬 [NetworkService] RESPONSE:
+        [NetworkService] RESPONSE:
         ← Status Code: \(response.statusCode)
         ← Duration: \(String(format: "%.2f", duration))s
         ← Body: \(responseBody)
